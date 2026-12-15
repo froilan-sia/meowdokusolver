@@ -1,4 +1,6 @@
 # 🐱 Meowdoku Solver
+**Live Demo:** [meowdukusolver.streamlit.app](https://meowdukusolver.streamlit.app/)
+
 
 An automated computer-vision and constraint-satisfaction solver for **Meowdoku** (Queens / Star Battle style logic puzzles). Upload a mobile screenshot of any board, and the application automatically detects the grid, clusters color regions, identifies pre-placed cats and `X` marks, and computes the exact solution.
 
