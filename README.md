@@ -62,7 +62,7 @@ Launch any of the Streamlit versions from your terminal:
 ```bash
 streamlit run app-v5..py
 ```
-*(Replace `app-v5..py` with `app.py`, `app-v2.py`, `app-v3.py`, or `app-v4.py` to test earlier iterations.)*
+*(Replace `app-v6.py` with `app.py`, `app-v2.py`, `app-v3.py`, or `app-v4.py` to test earlier iterations.)*
 
 Once running, open the local URL shown in your terminal (typically `http://localhost:8501`) and drag and drop a mobile screenshot (e.g., `mobile_screenshot.png` or `mobile_screenshot_ok.png`).
 
@@ -83,7 +83,7 @@ python meowduku_solver.py
 | `app-v2.py` | Iteration v2 | Enhanced board isolation and perspective warping (`800x800` normalization) with refined LAB color clustering (`AgglomerativeClustering`) to prevent pastel region merging on larger boards. |
 | `app-v3.py` | Iteration v3 | Added human-style step-by-step deterministic logical elimination alongside visual step breakdowns and debug region inspection. |
 | `app-v4.py` | Iteration v4 | Improved pre-placed cat sprite detection (combining dark outline thresholds `< 65` and white fur highlights `> 235`) and enhanced Pillow (`PIL`) grid overlay rendering. |
-| `app-v5..py` | Iteration v5 | **Pandas Exact Probability Engine:** Enumerates all valid full-board layouts via constrained backtracking, loads solutions into a `pandas.DataFrame` (`solutions_df`), and computes an $N \times N$ probability matrix (`1.00` guaranteed cat, `0.00` impossible cell, fractional odds on ambiguous boards) alongside styled heatmaps. |
+| `app-v5.py` | Iteration v5 | **Pandas Exact Probability Engine:** Enumerates all valid full-board layouts via constrained backtracking, loads solutions into a `pandas.DataFrame` (`solutions_df`), and computes an $N \times N$ probability matrix (`1.00` guaranteed cat, `0.00` impossible cell, fractional odds on ambiguous boards) alongside styled heatmaps. |
 | `app-v6.py` | Iteration v6 (Latest) | **Robust Mobile CV & X-Mark Support:** Uses HSV saturation morphological closing to isolate boards regardless of ad banners, filters out darker tile watermarks (waves/paws/bones) via 50th-percentile lightness masking, switches to Ward linkage (`linkage="ward"`) to separate close pastel shades (e.g., light pink vs. lilac), and detects user-placed white `X` marks (`blocked_cells`) with an interactive UI toggle. |
 | `meowdoku_solver_logic.svg` | Architecture Diagram | Visual pipeline flowchart rendered in this README. |
 | `mobile_screenshot*.png` | Test Inputs | Sample iPhone/Android game screenshots used to validate grid and tile detection. |
