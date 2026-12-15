@@ -60,7 +60,7 @@ Every valid Meowdoku board obeys four constraints:
 ### Streamlit Web Apps (`app*.py`)
 Launch any of the Streamlit versions from your terminal:
 ```bash
-streamlit run app-v5..py
+streamlit run app-v6.py
 ```
 *(Replace `app-v6.py` with `app.py`, `app-v2.py`, `app-v3.py`, or `app-v4.py` to test earlier iterations.)*
 
