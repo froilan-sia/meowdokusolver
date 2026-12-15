@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" width="1180" height="620" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <!-- Drop Shadow -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <!-- Arrow Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1180" height="620" fill="#f8fafc" rx="12"/>
+
+  <!-- Header -->
+  <text x="590" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Meowdoku Solver Architecture: OpenCV + Backtracking + Pandas</text>
+  <text x="590" y="66" text-anchor="middle" font-size="13.5" fill="#64748b">End-to-end pipeline converting a game screenshot into an exact cell probability matrix</text>
+
+  <!-- ==================== STAGE 1: OPENCV ==================== -->
+  <rect x="28" y="92" width="250" height="495" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="28" y="92" width="250" height="36" rx="12" fill="#2563eb"/>
+  <rect x="28" y="116" width="250" height="12" fill="#2563eb"/>
+  <text x="153" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">1. Computer Vision (OpenCV)</text>
+
+  <!-- Node 1.1 -->
+  <rect x="46" y="144" width="214" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="153" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Upload Screenshot</text>
+  <text x="153" y="185" text-anchor="middle" font-size="11.5" fill="#475569">Detect square tile contours</text>
+  <text x="153" y="200" text-anchor="middle" font-size="11.5" fill="#475569">&amp; estimate N × N grid size</text>
+
+  <line x1="153" y1="208" x2="153" y2="232" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 1.2 -->
+  <rect x="46" y="236" width="214" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="153" y="259" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Perspective Warp (800×800)</text>
+  <text x="153" y="277" text-anchor="middle" font-size="11.5" fill="#475569">Align board &amp; sample 4 corner</text>
+  <text x="153" y="292" text-anchor="middle" font-size="11.5" fill="#475569">rim patches in LAB color space</text>
+
+  <line x1="153" y1="300" x2="153" y2="324" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 1.3 -->
+  <rect x="46" y="328" width="214" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="153" y="351" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Cluster Color Regions</text>
+  <text x="153" y="369" text-anchor="middle" font-size="11.5" fill="#475569">Agglomerative clustering groups</text>
+  <text x="153" y="384" text-anchor="middle" font-size="11.5" fill="#475569">N² cells into N color IDs</text>
+
+  <line x1="153" y1="392" x2="153" y2="416" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 1.4 -->
+  <rect x="46" y="420" width="214" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="153" y="443" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Detect Preset Cats</text>
+  <text x="153" y="461" text-anchor="middle" font-size="11.5" fill="#475569">Scan tile center for dark ears</text>
+  <text x="153" y="476" text-anchor="middle" font-size="11.5" fill="#475569">(&lt;65) &amp; bright white fur (&gt;235)</text>
+
+  <!-- Stage 1 Output Pill -->
+  <rect x="46" y="508" width="214" height="62" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-dasharray="4 2"/>
+  <text x="153" y="530" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">Extracted Inputs</text>
+  <text x="153" y="547" text-anchor="middle" font-size="11" fill="#1e3a8a">• regions[N×N] color matrix</text>
+  <text x="153" y="562" text-anchor="middle" font-size="11" fill="#1e3a8a">• preset_cats[(r, c), ...]</text>
+
+  <!-- Connector Stage 1 -> Stage 2 -->
+  <path d="M 260 539 L 302 539 L 302 176 L 332 176" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== STAGE 2: BACKTRACKING ==================== -->
+  <rect x="314" y="92" width="286" height="495" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="314" y="92" width="286" height="36" rx="12" fill="#7c3aed"/>
+  <rect x="314" y="116" width="286" height="12" fill="#7c3aed"/>
+  <text x="457" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">2. Constrained Backtracking Search</text>
+
+  <!-- Node 2.1 -->
+  <rect x="336" y="144" width="242" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="457" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Iterate Row by Row (0 → N-1)</text>
+  <text x="457" y="185" text-anchor="middle" font-size="11.5" fill="#475569">Lock preset_cats row column;</text>
+  <text x="457" y="200" text-anchor="middle" font-size="11.5" fill="#475569">otherwise test columns 0..N-1</text>
+
+  <line x1="457" y1="206" x2="457" y2="230" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 2.2: Constraint Gate -->
+  <rect x="336" y="234" width="242" height="94" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="457" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">Check 3 Meowdoku Rules</text>
+  <text x="457" y="276" text-anchor="middle" font-size="11.5" fill="#334155">1. Column unused? (col ∉ used_cols)</text>
+  <text x="457" y="294" text-anchor="middle" font-size="11.5" fill="#334155">2. Color unused? (reg ∉ used_regions)</text>
+  <text x="457" y="312" text-anchor="middle" font-size="11.5" fill="#334155">3. No 8-neighbor touch? (|Δr|≤1 &amp; |Δc|≤1)</text>
+
+  <!-- Branch Fail (Left Loop) -->
+  <path d="M 336 281 L 322 281 L 322 175 L 332 175" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <rect x="315" y="218" width="38" height="16" rx="4" fill="#fee2e2"/>
+  <text x="334" y="230" text-anchor="middle" font-size="10" font-weight="700" fill="#b91c1c">Prune</text>
+
+  <!-- Branch Pass (Down) -->
+  <line x1="457" y1="328" x2="457" y2="360" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="464" y="335" width="36" height="16" rx="4" fill="#dcfce7"/>
+  <text x="482" y="347" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Valid</text>
+
+  <!-- Node 2.3 -->
+  <rect x="336" y="364" width="242" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="457" y="387" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Place Cat &amp; Recurse (row + 1)</text>
+  <text x="457" y="405" text-anchor="middle" font-size="11.5" fill="#475569">Record col, region &amp; (row, col)</text>
+
+  <!-- Loop back to next row -->
+  <path d="M 578 393 L 591 393 L 591 175 L 582 175" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="585" y="285" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9" transform="rotate(-90 585 285)">row &lt; N</text>
+
+  <line x1="457" y1="422" x2="457" y2="454" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="464" y="429" width="54" height="16" rx="4" fill="#dcfce7"/>
+  <text x="491" y="441" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">row == N</text>
+
+  <!-- Node 2.4 -->
+  <rect x="336" y="458" width="242" height="62" rx="8" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="457" y="481" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5b21b6">Append Valid Binary Board</text>
+  <text x="457" y="499" text-anchor="middle" font-size="11.5" fill="#4c1d95">Flatten N×N grid into 1s (cat)</text>
+  <text x="457" y="513" text-anchor="middle" font-size="11.5" fill="#4c1d95">and 0s (empty) → valid_boards</text>
+
+  <!-- Connector Stage 2 -> Stage 3 -->
+  <path d="M 578 489 L 614 489 L 614 176 L 644 176" fill="none" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== STAGE 3: PANDAS ==================== -->
+  <rect x="636" y="92" width="254" height="495" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+  <rect x="636" y="92" width="254" height="36" rx="12" fill="#059669"/>
+  <rect x="636" y="116" width="254" height="12" fill="#059669"/>
+  <text x="763" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">3. Pandas Probability Engine</text>
+
+  <!-- Node 3.1 -->
+  <rect x="654" y="144" width="218" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="763" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Build solutions_df</text>
+  <text x="763" y="185" text-anchor="middle" font-size="11.5" fill="#475569">Rows = valid board layouts</text>
+  <text x="763" y="201" text-anchor="middle" font-size="11.5" fill="#475569">Cols = MultiIndex(row, col)</text>
+
+  <line x1="763" y1="216" x2="763" y2="246" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 3.2 -->
+  <rect x="654" y="250" width="218" height="76" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="763" y="273" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">Compute Column Mean</text>
+  <text x="763" y="292" text-anchor="middle" font-size="12" font-family="monospace" font-weight="700" fill="#047857">solutions_df.mean()</text>
+  <text x="763" y="310" text-anchor="middle" font-size="11.5" fill="#475569">.unstack(level="col") → prob_df</text>
+
+  <line x1="763" y1="326" x2="763" y2="356" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- Node 3.3: Interpretation -->
+  <rect x="654" y="360" width="218" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="763" y="383" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Exact Probability Matrix</text>
+
+  <rect x="668" y="395" width="190" height="32" rx="5" fill="#dcfce7"/>
+  <text x="763" y="415" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">1.00 → Guaranteed Cat</text>
+
+  <rect x="668" y="435" width="190" height="32" rx="5" fill="#fef9c3"/>
+  <text x="763" y="455" text-anchor="middle" font-size="11.5" font-weight="700" fill="#854d0e">0.01–0.99 → Multi-solution %</text>
+
+  <rect x="668" y="475" width="190" height="32" rx="5" fill="#f1f5f9"/>
+  <text x="763" y="495" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">0.00 → Impossible Square</text>
+
+  <!-- Connector Stage 3 -> Stage 4 -->
+  <line x1="872" y1="440" x2="926" y2="440" stroke="#059669" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- ==================== STAGE 4: STREAMLIT UI ==================== -->
+  <rect x="926" y="92" width="226" height="495" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <rect x="926" y="92" width="226" height="36" rx="12" fill="#ea580c"/>
+  <rect x="926" y="116" width="226" height="12" fill="#ea580c"/>
+  <text x="1039" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">4. Visualization (Streamlit)</text>
+
+  <!-- Node 4.1 -->
+  <rect x="944" y="156" width="190" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="1039" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Board Image Overlay</text>
+  <text x="1039" y="200" text-anchor="middle" font-size="11.5" fill="#475569">Draws color regions via PIL</text>
+  <text x="1039" y="218" text-anchor="middle" font-size="11.5" fill="#475569">• Stamps PRESET cats</text>
+  <text x="1039" y="236" text-anchor="middle" font-size="11.5" fill="#475569">• Marks CAT badges on 1.00</text>
+  <text x="1039" y="254" text-anchor="middle" font-size="11.5" fill="#475569">• Prints % on uncertain cells</text>
+
+  <!-- Node 4.2 -->
+  <rect x="944" y="294" width="190" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1" filter="url(#shadow)"/>
+  <text x="1039" y="318" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Styled DataFrame Table</text>
+  <text x="1039" y="338" text-anchor="middle" font-size="11.5" fill="#475569">R1..RN × C1..CN matrix</text>
+  <text x="1039" y="356" text-anchor="middle" font-size="11.5" fill="#475569">• YlGn heatmap gradient</text>
+  <text x="1039" y="374" text-anchor="middle" font-size="11.5" fill="#475569">• Exact decimal odds</text>
+  <text x="1039" y="392" text-anchor="middle" font-size="11.5" fill="#475569">• Expandable region ID grid</text>
+
+  <!-- Mini Visual Grid Preview in Stage 4 -->
+  <g transform="translate(979, 432)">
+    <text x="60" y="-8" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">Sample 3×3 Output</text>
+    <!-- Row 0 -->
+    <rect x="0" y="0" width="40" height="40" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="20" cy="20" r="13" fill="#1e293b"/>
+    <text x="20" y="23" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">CAT</text>
+
+    <rect x="40" y="0" width="40" height="40" fill="#fde047" stroke="#ffffff" stroke-width="2"/>
+    <text x="60" y="24" text-anchor="middle" font-size="12" fill="#475569">·</text>
+
+    <rect x="80" y="0" width="40" height="40" fill="#93c5fd" stroke="#ffffff" stroke-width="2"/>
+    <text x="100" y="24" text-anchor="middle" font-size="12" fill="#475569">·</text>
+
+    <!-- Row 1 -->
+    <rect x="0" y="40" width="40" height="40" fill="#f9a8d4" stroke="#ffffff" stroke-width="2"/>
+    <text x="20" y="64" text-anchor="middle" font-size="12" fill="#475569">·</text>
+
+    <rect x="40" y="40" width="40" height="40" fill="#f9a8d4" stroke="#ffffff" stroke-width="2"/>
+    <text x="60" y="64" text-anchor="middle" font-size="12" fill="#475569">·</text>
+
+    <rect x="80" y="40" width="40" height="40" fill="#93c5fd" stroke="#ffffff" stroke-width="2"/>
+    <text x="100" y="63" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">PRESET</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="80" width="40" height="40" fill="#f9a8d4" stroke="#ffffff" stroke-width="2"/>
+    <text x="20" y="104" text-anchor="middle" font-size="12" fill="#475569">·</text>
+
+    <rect x="40" y="80" width="40" height="40" fill="#f9a8d4" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="60" cy="100" r="13" fill="#1e293b"/>
+    <text x="60" y="103" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">CAT</text>
+
+    <rect x="80" y="80" width="40" height="40" fill="#93c5fd" stroke="#ffffff" stroke-width="2"/>
+    <text x="100" y="104" text-anchor="middle" font-size="12" fill="#475569">·</text>
+  </g>
+</svg>
